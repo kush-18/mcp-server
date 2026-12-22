@@ -17,22 +17,22 @@ Tech Stack
 
 Architecture
 
-             AI Client
-                 |
-                 | MCP Protocol
-                 |
-          MCP Server (8081)
-          Spring Boot + Spring AI
-                 |
-           LeaveService
-                 |
-          Spring Data JPA
-                 |
-             PostgreSQL
-                 |
-       +---------+----------+
-       |                    |
-  leave_balances      leave_applications
+                 AI Client
+                     |
+                 MCP Protocol
+                     |
+              MCP Server (8081)
+             Spring Boot + Spring AI
+                     |
+                LeaveService
+                     |
+               Spring Data JPA
+                     |
+                 PostgreSQL
+                     |
+          +----------+-----------+
+          |                      |
+    leave_balances        leave_applications
 
 Features
 
@@ -121,7 +121,7 @@ Create a database:
 
 CREATE DATABASE leave_db;
 
-Configure your database credentials in application.properties:
+Configure your database credentials in src/main/resources/application.properties:
 
 spring.datasource.url=jdbc:postgresql://localhost:5432/leave_db
 spring.datasource.username=postgres
@@ -149,12 +149,13 @@ docker compose up -d
 
 Access pgAdmin:
 
-http://localhost:5050
+URL: http://localhost:5050
 
 Credentials:
 
-Email: admin@admin.com
-Password: admin
+Field	Value
+Email	admin@admin.com
+Password	admin
 
 5. Run the Application
 
@@ -168,6 +169,8 @@ http://localhost:8081
 
 Configuration
 
+MCP server configuration in application.properties:
+
 spring.application.name=MCPServer
 server.port=8081
 spring.ai.mcp.server.name=hr-leave-mcp-server
@@ -178,26 +181,29 @@ spring.ai.mcp.server.annotation-scanner.enabled=true
 
 Project Structure
 
-src/main/java/org/example/mcpserver/
+mcp-server/
 │
-├── service/
-│   └── LeaveService.java
+├── src/
+│   └── main/
+│       ├── java/org/example/mcpserver/
+│       │   ├── service/
+│       │   │   └── LeaveService.java
+│       │   ├── repository/
+│       │   │   ├── LeaveBalanceRepository.java
+│       │   │   └── LeaveApplicationRepository.java
+│       │   ├── entity/
+│       │   │   ├── LeaveBalance.java
+│       │   │   └── LeaveApplication.java
+│       │   └── dto/
+│       │       └── LeaveApplicationResult.java
+│       │
+│       └── resources/
+│           ├── application.properties
+│           └── schema.sql
 │
-├── repository/
-│   ├── LeaveBalanceRepository.java
-│   └── LeaveApplicationRepository.java
-│
-├── entity/
-│   ├── LeaveBalance.java
-│   └── LeaveApplication.java
-│
-└── dto/
-    └── LeaveApplicationResult.java
-src/main/resources/
-├── application.properties
-└── schema.sql
-compose.yaml
-pom.xml
+├── compose.yaml
+├── pom.xml
+└── README.md
 
 Transaction Management
 
@@ -225,4 +231,3 @@ Future Improvements
 ⸻
 
 Built with Java, Spring Boot, Spring AI, MCP, and PostgreSQL.
-
